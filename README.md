@@ -1,40 +1,107 @@
-# expense-audit
+# expense-audit 🧾
 
-A Claude Code skill that maps your subscriptions and recurring expenses, finds what you forgot you pay for, and helps you decide what to cancel — **without ever handing your bank password to a third party.**
+**סקיל ל-Claude Code שממפה את כל המנויים וההוצאות החוזרות שלך, מגלה על מה שכחת שאתה משלם, ועוזר להחליט מה לבטל. בלי למסור את סיסמת הבנק שלך לאף אחד.**
 
-## The difference: you keep the keys
+רובנו צוברים עשרות מנויים. חלק בדולרים, חלק בשקלים, פזורים על כמה כרטיסי אשראי וחשבון בנק. אחרי שנה כבר אי אפשר לזכור על מה משלמים ולמה. הסקיל הזה עושה סדר, ושומר את השליטה אצלך.
 
-Most financial tools ask you to hand over your bank password and log in on your behalf. This skill is the opposite:
+---
 
-- **You type every password and OTP yourself.** The agent never sees them and never stores them.
-- The agent opens the browser and reads your data, but **it never opens a session by itself** — only after you are logged in.
-- **Every action that changes something stops and waits for your approval** before it happens. Reading is autonomous; cancelling, paying, or changing anything is not.
+## הבידול: המפתחות נשארים אצלך 🔑
 
-It works only on **your own accounts**, accessed by **you**. It's a personal audit tool, not a way to access anyone else's data.
+רוב הכלים הפיננסיים מבקשים שתמסור להם את סיסמת הבנק שלך, מתחברים במקומך, ושומרים את הגישה אצלם. כאן זה הפוך.
 
-## What it does
+```mermaid
+flowchart LR
+    subgraph כלים["כלים אחרים"]
+        direction TB
+        A1["מוסרים להם סיסמה"] --> A2["הם מתחברים במקומך"] --> A3["הגישה נשמרת אצלם"]
+    end
+    subgraph סקיל["expense-audit"]
+        direction TB
+        B1["אתה מקליד סיסמה בעצמך"] --> B2["הסוכן רק קורא נתונים"] --> B3["כל שינוי עוצר לאישורך"]
+    end
+    כלים -.-> X(["סיכון: גישה אצל צד שלישי"])
+    סקיל -.-> V(["שליטה מלאה אצלך"])
+```
 
-1. **Collects** a year of transactions from your credit-card and account exports (assisted, in the browser).
-2. **Maps** recurring charges — grouping by vendor and periodicity, with FX tolerance so a USD subscription billed in a local currency is still recognized as one subscription.
-3. **Interviews** you subscription by subscription: when did you last use it, what does it give that another tool doesn't, cancel or keep ?
-4. **Maintains** a live subscriptions table and a monthly update that flags new charges, price hikes, and upcoming renewals.
+שלושה עקרונות שאי אפשר לעקוף:
 
-It catches the things a dashboard misses: overlapping tools doing the same job, dead subscriptions billed months after you stopped using them, and the one tool you were sure was essential.
+| עיקרון | מה זה אומר |
+|---|---|
+| 🔐 **סיסמאות שלך בלבד** | אתה מקליד כל סיסמה ו-OTP. הסוכן לא רואה אותן ולא שומר אותן. |
+| 👁️ **קריאה אוטונומית, שינוי לא** | הסוכן מנווט וקורא לבד. כל פעולה שמשנה משהו (ביטול, תשלום, שינוי הגדרה) עוצרת ומחכה לאישור שלך. |
+| 🏠 **רק החשבונות שלך** | הכלי ניגש לנתונים של עצמך בחשבונות של עצמך. אתה מתחבר. זה כלי ביקורת אישי. |
 
-## Files
+---
 
-- `SKILL.md` — the skill (5 modes, iron rules, the method).
-- `references/export-guides.md` — how to export your transactions from each source.
-- `references/analyze_expenses.py` — merges raw exports, converts FX, identifies recurring charges.
+## איך זה עובד: הזרימה האבטחתית
 
-## Install
+```mermaid
+sequenceDiagram
+    actor אתה
+    participant סוכן as הסוכן
+    participant אתר as אתר האשראי
+    אתה->>אתר: מקליד סיסמה + OTP (הסוכן לא רואה)
+    אתר-->>אתה: מחובר
+    אתה->>סוכן: "נכנסתי"
+    סוכן->>אתר: קורא את כל העסקאות (אוטונומי)
+    אתר-->>סוכן: נתונים עם שמות בתי עסק
+    סוכן->>אתה: "לבטל את מנוי X ?"
+    אתה->>סוכן: אישור
+    סוכן->>אתר: לחיצה אחת על ביטול
+```
 
-Copy the folder into your Claude Code skills directory, then trigger with "expense audit" / "subscription review" / "map my expenses".
+הסוכן אף פעם לא פותח חשבון בעצמו. הוא קורא רק אחרי שאתה בפנים, ולא לוחץ על כלום שמשנה משהו בלי האישור שלך.
 
-## Legal
+---
 
-Use only on your own accounts. You log in yourself. Respect each provider's terms of service. This tool reads your own financial data to help you control your own spending.
+## חמשת המצבים
 
-## License
+```mermaid
+flowchart TD
+    A["🅰️ איסוף בליווי<br/>הסוכן פותח דפדפן, אתה מתחבר,<br/>הסוכן שולף שנה אחורה"] --> B
+    B["🅱️ מיפוי<br/>זיהוי חיובים חוזרים לפי ספק<br/>ומחזוריות, עם טולרנס לשער מטח"] --> C
+    C["©️ ראיון נחיצות<br/>מנוי-מנוי: מתי השתמשת ?<br/>מה זה נותן ? כדאי לבטל ?"] --> D
+    D{"החלטה לכל מנוי"}
+    D --> E1["בטל"]
+    D --> E2["הורד Tier"]
+    D --> E3["עבור לשנתי"]
+    D --> E4["גלגל ללקוח"]
+    D --> E5["השאר"]
+    F["🆔 קליטת SMS<br/>גילוי מוקדם של חיוב חדש"] -.-> G
+    G["📅 עדכון חודשי<br/>מנויים חדשים, התייקרויות,<br/>חידושים מתקרבים"]
+```
+
+מה הסקיל תופס שדשבורד רגיל מפספס: כלים חופפים שעושים אותו דבר, מנויים מתים שממשיכים לחייב חודשים אחרי שהפסקת להשתמש, והכלי האחד שהיית בטוח שהוא הכרחי והתברר שאתה לא צריך אותו.
+
+---
+
+## למה הראיון חשוב יותר מהטבלה
+
+טבלה של הוצאות יש לכל אפליקציית בנק. הערך כאן הוא ההחלטה. הסקיל לא רק מציג כמה אתה משלם, הוא שואל על כל מנוי **מי תלוי בו** (לקוח משלם ? מערכת חיה ?) ו**אם הוא מייצר הכנסה**. כך ההחלטה היא ROI פר מנוי, לא רק עלות. מנוי שמשרת פרויקט בתשלום לא מבטלים, מגלגלים ללקוח.
+
+---
+
+## מבנה הריפו
+
+```
+expense-audit/
+├── SKILL.md                      # הסקיל: 5 מצבים, חוקי ברזל, השיטה
+├── references/
+│   ├── export-guides.md          # איך לייצא עסקאות מכל מקור
+│   └── analyze_expenses.py       # מאחד ייצואים, ממיר מטח, מזהה חוזרים
+├── README.md
+└── LICENSE
+```
+
+## התקנה
+
+העתק את התיקייה לתיקיית הסקילים של Claude Code, והפעל עם "בדיקת הוצאות" / "ביקורת מנויים" / "expense audit".
+
+## חוקי ושימוש הוגן ⚖️
+
+הכלי פועל **רק על החשבונות שלך**, שאתה מתחבר אליהם בעצמך. זה כלי שקורא את הנתונים הפיננסיים של עצמך כדי שתשלוט בהוצאות של עצמך. כבד את תנאי השימוש של כל ספק. אל תשתמש בו כדי לגשת לחשבון של מישהו אחר.
+
+## רישיון
 
 MIT
