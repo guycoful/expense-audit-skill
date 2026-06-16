@@ -85,6 +85,36 @@ Manual export from a credit-card site often omits the merchant name (a "bank cha
 
 **Security note (consistent with iron rule 1):** the password and OTP are never exposed — the user types them. A session token, if used, is temporary, read in-memory for the API call only, never written to a file, and never printed into permanent outputs. The agent never opens a session by itself; it only reads after the user is logged in.
 
+## Mode F: household cash-flow audit
+
+Goal: find where the household's money actually goes. A different cut from Mode B (which covers only recurring subscriptions): a full categorization of **all** spending, per person, plus the top merchants.
+
+**Input:** all bank accounts and all credit cards of both partners.
+
+**Extra iron rules for Mode F:**
+1. **Each partner's consent (hard rule):** each partner types their own passwords and OTP themselves, at every login, with explicit consent before collection. No credentials are stored for anyone. Same model as iron rule 1.
+2. **No double counting (hard rule):** a charge can appear both in a card export and in an aggregator's feed. Pick one source of truth per transaction: card transactions from the cards, direct bank charges only from the bank/aggregator. De-duplicate by amount + date + last-4 before aggregating.
+
+**Processing:**
+1. Collect (Mode A) from every source of both partners. Tag each source to its owner.
+2. Map each transaction to a category by merchant name. Use ~13 categories (not 7, so "other" doesn't swallow 30-40%): groceries, restaurants & cafes, car & fuel, housing & municipal tax, utilities, telecom, loans, insurance, health & pharmacy, education & kids, shopping, entertainment, other.
+3. Maintain a `merchant -> category` map (`outputs/expenses/merchant_categories.md`) that grows each run.
+4. **Report the share of spending that fell into "other" as a quality metric.** Above 15% = extend the mapping table.
+
+**Output 1: category table** (`outputs/expenses/household_cashflow.md`)
+
+| category | partner 1 | partner 2 | shared | total |
+
+Use a "shared" column for the joint account. Do not force a 50/50 split; what's shared stays shared.
+
+**Output 2: top 20 merchants**
+
+| merchant | annual amount |
+
+Sorted descending. This reveals where the money actually goes, not just subscriptions.
+
+**Focus:** Mode F is read-only over the data. No budgeting logic (targets, alerts). Full budgeting belongs in a separate budget skill, not here.
+
 ## Companion tools
 - A local tax-category skill for deduction percentages.
 - Gmail (read) for enrichment and identification.
