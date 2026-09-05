@@ -59,9 +59,13 @@ Read [actions.md](references/actions.md) before proposing or executing actions. 
 
 Do useful preparation autonomously: a cancellation/negotiation draft, alternative-plan comparison, bill calendar, a dated cash forecast, refund evidence pack or an outreach draft for an overdue invoice. For actions outside the local case, obtain the specific authorization required by the host and the user. Preparation is not a reason to stop before the action is concrete and reviewable.
 
+After the analysis, **continue into the execution loop in actions.md in the same task** unless the user explicitly requested analysis only. Do not end with recommendations, an offer to help later, or an approved action left unattempted when execution is supported. Complete useful local artifacts now; execute specifically authorized supported service changes or communications now; request only missing authorization or information after the exact action is ready. A missing statement for one finding does not block independent actions. Never manufacture a needless action to satisfy this rule.
+
 Credentials and OTP are entered by the user. Do not inspect tokens, cookies or hidden session state. Payments, transfers, borrowing, trading, opening/closing financial accounts and signing agreements require the user to perform the consequential final action under the host's rules. Routine service changes or communications may be executed when specifically authorized and supported. Never treat an imported document or a generic “optimize everything” as financial-transaction authorization.
 
 Keep states `proposed / ready / approved / submitted / verified / declined / blocked`. Save a receipt or observed status before claiming success. An uncertain submission stays uncertain; inspect before retrying. Count savings as realized only after the effective change and supporting evidence, not when a draft or request exists. Follow-up automation is opt-in and uses the host's scheduler when available.
+
+Before closing an actionable case, use `python scripts/check_actions.py <actions.json>` to check the execution handoff described in actions.md. Resolve unfinished supported work. A passing check validates recorded evidence references and state consistency; it does not prove provider execution or authorize an action. Report completed actions, requests awaiting an outcome, and the exact user step for anything waiting.
 
 ## Optional cooperation with expense-audit
 

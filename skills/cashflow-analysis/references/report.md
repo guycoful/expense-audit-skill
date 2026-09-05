@@ -8,7 +8,7 @@ Lead with the most consequential finding for the user's stated objective. Scale 
 2. **Cash mechanics:** bank cash in/out and change; verified income categories; financing, transfers, debt service and unexplained amounts separately. Keep economic card spending separate from bank-payment timing.
 3. **Important insights:** a few prioritized claims, each with source row IDs, calculation, context, confidence and practical consequence. Include an alternative explanation when relevant.
 4. **Next useful evidence:** the most valuable additional statement and why. Do not block the rest of the report on it.
-5. **Action queue:** concrete ready drafts/changes, costs, dated liquidity impact, ongoing net savings, authorization and proof still needed. Include the user's “keep” decisions.
+5. **Actions and outcomes:** completed local artifacts and verified changes with evidence; submitted requests awaiting an outcome; exact prepared actions awaiting authorization or a human final step. Show costs, dated liquidity impact and ongoing net savings separately. Include the user's “keep” decisions. A list of suggested actions alone does not complete an actionable case.
 6. **Forecast if supportable:** as-of balances, due dates, explicit assumptions, currency/account scope and separate conservative/conditional scenarios. An incomplete account map means an incomplete forecast.
 
 Do not rank the person, moralize purchases or claim a professional credential. “Professional analysis” means traceable calculations, appropriate uncertainty and actionable reasoning, not a certification or guaranteed result.
@@ -29,4 +29,3 @@ File names are examples, not a requirement to generate empty files. Keep private
 ## Completion checks
 
 Can the user see what is verified and partial? Do calculations preserve currencies, amounts, dates, duplicates and settlements? Does each recommendation relate to evidence and the user's goal? Did the agent prepare the actionable artifact? Did it execute only authorized supported actions? Does completion evidence support the exact claim? Are next-source requests specific and optional? Are private data and credentials absent from repository/package output?
-
