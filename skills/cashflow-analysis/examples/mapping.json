@@ -1,0 +1,12 @@
+{
+  "source_id":"new-bank-export",
+  "account_id":"A",
+  "role":"bank",
+  "currency":"ILS",
+  "date_format":"%d/%m/%Y",
+  "status":"posted",
+  "encoding":"utf-8-sig",
+  "decimal_separator":".",
+  "thousands_separator":",",
+  "columns":{"date":"Date","debit":"Debit","credit":"Credit","description":"Description"}
+}

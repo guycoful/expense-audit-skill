@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "expected_accounts": ["A", "B", "C"],
+  "sources": [
+    {"id":"bank-april","account_id":"A","role":"bank","currency":"ILS","start":"2026-04-01","end":"2026-04-30","complete":true,"coverage_basis":"Synthetic full example","opening_balance":"1000.00","closing_balance":"3000.00"},
+    {"id":"other-april","account_id":"B","role":"bank","currency":"ILS","start":"2026-04-01","end":"2026-04-30","complete":true,"coverage_basis":"Synthetic full example","opening_balance":"0.00","closing_balance":"500.00"},
+    {"id":"card-april","account_id":"C","role":"card","currency":"ILS","start":"2026-04-01","end":"2026-04-30","complete":true,"coverage_basis":"Synthetic full example"}
+  ]
+}

@@ -1,0 +1,11 @@
+id,source_id,source_row,account_id,role,date,amount,currency,status,kind,description,provider_id,statement_id
+b1,bank-april,2,A,bank,2026-04-05,2500.00,ILS,posted,earned_income,Synthetic payroll,P1,
+b2,bank-april,3,A,bank,2026-04-06,1000.00,ILS,posted,financing_in,Synthetic loan,L1,
+b3,bank-april,4,A,bank,2026-04-10,-600.00,ILS,posted,card_settlement,Synthetic card bill,S1,APRIL
+b4,bank-april,5,A,bank,2026-04-12,-500.00,ILS,posted,internal_transfer,Synthetic own transfer,T1,
+b5,bank-april,6,A,bank,2026-04-15,-400.00,ILS,posted,expense,Synthetic utility,U1,
+t1,other-april,2,B,bank,2026-04-12,500.00,ILS,posted,internal_transfer,Synthetic own transfer,T2,
+c1,card-april,2,C,card,2026-04-02,-450.00,ILS,posted,expense,Synthetic groceries,C1,APRIL
+c2,card-april,3,C,card,2026-04-03,-200.00,ILS,posted,expense,Synthetic subscription,C2,APRIL
+c3,card-april,4,C,card,2026-04-04,50.00,ILS,posted,refund,Synthetic refund,C3,APRIL
+p1,card-april,5,C,card,2026-04-29,-80.00,ILS,pending,unclassified,Synthetic pending hold,H1,

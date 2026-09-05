@@ -1,0 +1,5 @@
+{
+  "transfers":[{"rows":["b4","t1"],"evidence":"Synthetic example explicitly identifies two accounts of the same owner and the two transfer legs"}],
+  "settlements":[{"bank_row":"b3","card_rows":["c1","c2","c3"],"evidence":"Synthetic APRIL bill lists exactly these three posted rows, net 600 debit"}],
+  "duplicates":[]
+}

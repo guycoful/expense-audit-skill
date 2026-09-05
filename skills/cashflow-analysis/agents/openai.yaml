@@ -1,0 +1,7 @@
+interface:
+  display_name: "Cash-flow analysis"
+  short_description: "Personal cash-flow insights and authorized action plans"
+  default_prompt: "Use $cashflow-analysis to analyze my bank exports in context and help improve my cash flow."
+policy:
+  allow_implicit_invocation: true
+
