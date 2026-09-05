@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "id": "DEMO-CANCEL-001",
+  "status": "cancelled",
+  "effective_date": "2026-05-01",
+  "monthly_contract_reduction_ils": 200,
+  "realized_savings_ils": 0,
+  "submissions": 1
+}

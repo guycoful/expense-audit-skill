@@ -36,7 +36,7 @@ Goal: full control over your fixed expenses. Map, decide, maintain.
 For each source:
 1. Start from supplied files. If the user wants assisted collection, open the source site with the host's supported browser tools. URLs and nav paths in `references/export-guides.md` are starting points; verify the current UI.
 2. At login: stop and tell the user. The user logs in (password + OTP). Continue only after their confirmation.
-3. Navigate autonomously to the transactions screen, pick a 12-13 month range (first run) or last month (monthly update), and download the export (xlsx/csv).
+3. Navigate autonomously to the transactions screen and download the export (xlsx/csv) for the available relevant period. Recommend 12-13 months if annual renewals matter, without blocking the first analysis; use the relevant new period for a monthly update.
 4. Save or copy the export to `outputs/expenses/raw/` with a clear name: `<source>_<YYYY-MM-DD>.<ext>`. Preserve original files and record the source, owner alias, coverage and currency.
 5. If a site blocks automation or fails twice: stop, give the user manual download instructions from `references/export-guides.md`, and continue from the file they download. Do not fight the site.
 
